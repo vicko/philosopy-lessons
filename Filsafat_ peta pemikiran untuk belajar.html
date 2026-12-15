@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Filsafat: peta pemikiran untuk belajar</title>
+<meta name="claude:search" content="Situs belajar filsafat berbahasa Indonesia, bertema perpustakaan klasik berpalet cokelat dengan rak buku interaktif. Berisi peta pemikiran interaktif 40 filsuf dari Heraklitus sampai Rawls, linimasa yang bisa diputar, debat dua kubu, eksperimen pikiran, kamus istilah, catatan pribadi, dan kuis.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&display=swap">
+<style>
+:root{--bg:#f2e9d8;--fg:#2c1b10;--mut:#7a6350;--line:#d5c4a6;--acc:#a8782c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d130c;--fg:#efe2c8;--mut:#b09a80;--line:#3d2c1f;--acc:#d0a24e;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d130c;--fg:#efe2c8;--mut:#b09a80;--line:#3d2c1f;--acc:#d0a24e;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 "Inter Tight",system-ui,sans-serif}
+.serif,h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0}
+.mut{color:var(--mut)}
+section{padding:clamp(3rem,8vw,7rem) clamp(1rem,5vw,4rem)}
+h2{font-size:clamp(2.4rem,7vw,5.5rem);line-height:.95;margin-bottom:1rem}
+.lead{max-width:60ch;color:var(--mut);margin:0 0 2rem}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.hero{position:relative;overflow:hidden;min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:3rem}
+h1{font-size:clamp(4.5rem,24vw,22rem);line-height:.82;letter-spacing:-.03em;margin-left:-.04em}
+h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+h1 b{display:inline-block;font-weight:400;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero p{font-size:1.25rem;max-width:34ch;margin:1.5rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.6rem}
+nav a{color:inherit;text-decoration:none;border:1px solid var(--fg);border-radius:99px;padding:.5rem 1.2rem;backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .25s}
+nav a:hover,nav a:focus-visible{background:var(--fg);color:var(--bg);transform:translateY(-3px)}
+.inv{background:var(--fg);color:var(--bg)}
+.inv .lead,.inv .mut{color:color-mix(in srgb,var(--bg) 60%,var(--fg))}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:2rem;align-items:start}
+.scroll{overflow-x:auto}
+#map{width:100%;min-width:1040px;display:block}
+.edge{fill:none;stroke:currentColor;stroke-width:1.4;opacity:0;transition:opacity .4s}
+.e-i{stroke-dasharray:1;stroke-dashoffset:1;transition:opacity .4s,stroke-dashoffset 1.6s ease}
+.e-c{stroke-dasharray:6 5}
+.in .edge{opacity:.5}.in .e-i{stroke-dashoffset:0}
+.in.sel .edge:not(.rel){opacity:.08}.in.sel .edge.rel{opacity:1;stroke-width:2.2}
+#map .edge.off{opacity:.04}
+.node{cursor:pointer;transition:opacity .3s}
+.node circle{fill:currentColor;transition:r .25s}
+.node:hover circle,.node.cur circle{r:11}
+.node.cur circle{stroke:currentColor;stroke-width:2;fill:var(--fg);}
+.node text{fill:currentColor;font:16px "Inter Tight",sans-serif}
+.sel .node:not(.rel){opacity:.3}
+#map .node.off{opacity:.1;pointer-events:none}
+#panel{border:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:1.5rem;min-height:280px}
+#panel h3{font-size:2.4rem;line-height:1}
+#panel.pop{animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.rl button,.tabs button,.opts button,.q button{background:none;border:1px solid currentColor;padding:.3rem .8rem;margin:.2rem .3rem .2rem 0;border-radius:99px}
+.rl button:hover,.tabs button:hover,.opts button:hover,.q button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+.inv .rl button:hover{background:var(--bg);color:var(--fg)}
+textarea{width:100%;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);padding:.6rem;margin-top:.3rem}
+label{display:block;margin-top:1rem;color:var(--mut)}
+.time{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.time input{flex:1;min-width:160px;accent-color:currentColor}
+.time button{background:var(--bg);color:var(--fg);border:0;padding:.4rem 1.1rem;border-radius:99px}
+#yl{font:2rem "Instrument Serif",serif;min-width:6ch}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:2rem 0 1rem;border-top:1px solid var(--fg)}
+.col{padding:1.5rem 1.5rem 1.5rem 0}.col+.col{padding-left:1.5rem;border-left:1px solid var(--line)}
+.col h3{font-size:2.6rem}
+details{border-top:1px solid var(--line);padding-top:.7rem}summary{cursor:pointer}
+.xs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.x{border-top:1px solid var(--fg);padding-top:1rem}.x h3{font-size:2.2rem}
+.res{min-height:5rem;margin-top:.8rem;animation:pop .4s ease}
+#gs{width:100%;max-width:420px;padding:.6rem 0;background:none;border:0;border-bottom:1px solid var(--fg);margin-bottom:1.5rem}
+dl{margin:0;columns:2 300px;column-gap:3rem}dt{font:1.6rem "Instrument Serif",serif;break-after:avoid}dd{margin:0 0 1.2rem;color:var(--mut)}
+.q h3{font-size:2rem;margin:.5rem 0 1rem}
+.q button.ok{background:var(--fg);color:var(--bg)}.q button.no{text-decoration:line-through;opacity:.5}
+footer{padding:2rem clamp(1rem,5vw,4rem) 3rem;color:var(--mut);border-top:1px solid var(--line)}
+.orb{position:absolute;right:-8vw;top:6vh;width:min(60vw,640px);aspect-ratio:1;border:1px dashed var(--fg);border-radius:50%;opacity:.35;animation:spin 60s linear infinite;pointer-events:none}
+.o2{width:min(38vw,400px);right:3vw;top:15vh;border-style:solid;opacity:.18;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tick{overflow:hidden;border-block:1px solid var(--fg);padding:.9rem 0;white-space:nowrap}
+.tick div{display:inline-block;font:clamp(1.4rem,3vw,2.2rem) "Instrument Serif",Georgia,serif;animation:mq 70s linear infinite}
+.tick:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.node .ring{fill:none;stroke:currentColor;stroke-width:1.2;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ping 3.4s ease-out infinite;animation-delay:calc(var(--i)*-.4s)}
+.node.cur .ring{fill:none}
+@keyframes ping{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 28%,color-mix(in srgb,var(--fg) 12%,transparent),transparent 58%);pointer-events:none}
+.hero h1,.hero p,.hero nav{position:relative;z-index:1}
+.dr{position:absolute;inset:0;width:100%;height:100%;opacity:.4;pointer-events:none}
+.dr *{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;animation:dw 3.2s ease forwards;animation-delay:calc(var(--d)*.5s + .8s)}
+@keyframes dw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.dr *{stroke-dashoffset:0!important}}
+h1 b{cursor:default;transition:color .35s}
+h1 b:hover,h1 b:active{color:transparent;-webkit-text-stroke:2px var(--fg)}
+::selection{background:var(--acc);color:var(--bg)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h2::after{content:"";display:block;width:64px;height:3px;background:var(--acc);margin-top:1rem}
+.node .ring{stroke:var(--acc)}
+.tick{background:color-mix(in srgb,var(--acc) 18%,var(--bg));border-block:3px double var(--acc)}
+.shelf{display:flex;align-items:flex-end;justify-content:safe center;gap:3px;padding:2.2rem 1rem 0;overflow-x:auto;overflow-y:hidden;border-bottom:14px solid var(--fg);background:linear-gradient(var(--bg),color-mix(in srgb,var(--line) 70%,var(--bg)))}
+.sp{flex:none;width:34px;border:0;border-radius:3px 3px 0 0;color:#f3ead9;font:14px "Instrument Serif",Georgia,serif;letter-spacing:.04em;writing-mode:vertical-rl;padding:.7rem 0;cursor:pointer;box-shadow:inset 3px 0 rgba(255,255,255,.14),inset -3px 0 rgba(0,0,0,.28);transition:transform .3s}
+.sp:hover,.sp:focus-visible{transform:translateY(-16px)}
+@media(max-width:820px){.mapwrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.col+.col{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header class="hero"><i class="orb"></i><i class="orb o2"></i><canvas id="bg" aria-hidden="true"></canvas><svg class="dr" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path style="--d:0" pathLength="1" d="M0 520C200 380 350 620 520 470S820 300 1000 380"/><path style="--d:1" pathLength="1" d="M0 140C180 60 300 220 460 120"/><circle style="--d:2" pathLength="1" cx="780" cy="220" r="130"/><path style="--d:3" pathLength="1" d="M780 90L892.6 285L667.4 285Z"/><rect style="--d:4" pathLength="1" x="120" y="80" width="120" height="120" transform="rotate(12 180 140)"/><path style="--d:5" pathLength="1" d="M560 40C640 90 600 170 680 190"/></svg>
+<h1 aria-label="Filsafat" id="h1"></h1>
+<p>Peta pemikiran untuk belajar, dari Heraklitus sampai Rawls.</p>
+<nav><a href="#peta">Peta pemikiran</a><a href="#debat">Debat</a><a href="#eksperimen">Eksperimen pikiran</a><a href="#istilah">Istilah</a><a href="#kuis">Kuis</a></nav>
+</header>
+<div class="shelf" id="sh"></div>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<section id="peta" class="inv">
+<h2>Peta pemikiran</h2>
+<p class="lead">Klik seorang tokoh untuk membaca ringkasannya dan menulis catatan. Garis utuh menandai pengaruh, garis putus-putus menandai kritik.</p>
+<div class="time"><button id="play" type="button">Putar waktu</button><button id="rnd" type="button">Tokoh acak</button><input id="yr" type="range" min="-600" max="1950" step="10" value="1950" aria-label="Tahun"><span id="yl">1950 M</span></div>
+<div class="mapwrap"><div class="scroll"><svg id="map" viewBox="0 0 1200 720" role="group" aria-label="Peta hubungan antar filsuf"></svg></div>
+<aside id="panel" aria-live="polite"><h3>Pilih tokoh</h3><p class="mut">Mulai dari mana saja. Kalau bingung, klik Sokrates lalu ikuti garisnya.</p></aside></div>
+</section>
+
+<section id="debat">
+<h2>Debat dua kubu</h2>
+<p class="lead">Dua posisi yang saling berhadapan, lengkap dengan kritik terhadap masing-masing.</p>
+<div class="tabs" id="dt"></div><div id="db"></div>
+</section>
+
+<section id="eksperimen" class="inv">
+<h2>Eksperimen pikiran</h2>
+<p class="lead">Pilih jawabanmu, lalu lihat posisi filosofis apa yang sedang kamu ambil. Tidak ada jawaban yang dianggap benar mutlak.</p>
+<div class="xs" id="xs"></div>
+</section>
+
+<section id="istilah">
+<h2>Istilah penting</h2>
+<input id="gs" type="search" placeholder="Cari istilah, misalnya etika" aria-label="Cari istilah"><dl id="gl"></dl>
+</section>
+
+<section id="kuis" class="inv">
+<h2>Kuis singkat</h2>
+<div class="q" id="q"></div>
+</section>
+
+<footer>Ringkasan di sini adalah pintu masuk, bukan pengganti membaca. Lanjutkan dengan teks aslinya (misalnya Meditasi Descartes atau Kritik atas Rasio Murni karya Kant) dan Stanford Encyclopedia of Philosophy. Banyak hal di filsafat masih diperdebatkan, jadi anggap setiap ringkasan sebagai satu tafsir yang wajar.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+$("#h1").innerHTML=[..."Filsafat"].map((c,i)=>`<span><b style="--i:${i}">${c}</b></span>`).join("");
+const yr=n=>n.b<0?`${-n.b}–${-n.d} SM`:`${n.b}–${n.d} M`;
+const D=[
+["sokrates","Sokrates",-470,-399,"Etika dan metode bertanya",90,280,"Filsuf Athena yang tidak menulis apa pun; ajarannya kita kenal terutama lewat Plato dan Xenophon. Ia menguji keyakinan orang dengan pertanyaan beruntun, dan dihukum mati pada 399 SM.","“Hidup yang tidak diuji tidak layak dijalani.” Mengakui ketidaktahuan adalah awal kebijaksanaan."],
+["plato","Plato",-428,-348,"Metafisika dan politik",210,190,"Murid Sokrates dan pendiri Akademia di Athena. Menurutnya dunia indra hanyalah bayangan dari Bentuk (Idea) yang abadi dan hanya bisa dipahami akal.","Teori Idea, alegori gua, dan gagasan negara ideal yang dipimpin para filsuf."],
+["aristoteles","Aristoteles",-384,-322,"Logika, etika, metafisika",210,370,"Murid Plato yang mengkritik teori Idea: bentuk tidak terpisah dari benda, melainkan ada di dalamnya. Ia menyusun logika formal pertama, yaitu silogisme.","Etika kebajikan: kebahagiaan (eudaimonia) dicapai lewat hidup berkebajikan dan memilih jalan tengah."],
+["aquinas","Thomas Aquinas",1225,1274,"Filsafat skolastik",350,370,"Teolog dan filsuf abad pertengahan yang memadukan filsafat Aristoteles dengan teologi Kristen.","Lima jalan untuk menalar keberadaan Tuhan, serta teori hukum kodrat."],
+["descartes","René Descartes",1596,1650,"Rasionalisme",450,200,"Memulai dengan meragukan segalanya untuk mencari dasar pengetahuan yang tak tergoyahkan.","Cogito, ergo sum (“aku berpikir, maka aku ada”) dan dualisme pikiran–tubuh."],
+["spinoza","Baruch Spinoza",1632,1677,"Rasionalisme",540,100,"Rasionalis Belanda yang menyusun Ethica dengan gaya geometri. Baginya hanya ada satu substansi, yaitu Tuhan atau Alam.","Semua hal mengikuti keniscayaan; kebebasan sejati berarti memahami keniscayaan itu."],
+["locke","John Locke",1632,1704,"Empirisme dan filsafat politik",470,420,"Empiris Inggris yang menolak ide bawaan: pikiran saat lahir seperti kertas kosong (tabula rasa) dan pengetahuan datang dari pengalaman.","Hak kodrati atas hidup, kebebasan, dan harta, yang kelak memengaruhi liberalisme."],
+["hume","David Hume",1711,1776,"Empirisme dan skeptisisme",590,470,"Empiris Skotlandia yang radikal: kita hanya mengamati kejadian yang beruntun, bukan “daya sebab” itu sendiri.","Masalah induksi: keyakinan pada sebab-akibat lahir dari kebiasaan pikiran, bukan dari bukti logis."],
+["kant","Immanuel Kant",1724,1804,"Epistemologi dan etika",660,290,"Menjembatani rasionalisme dan empirisme (Kritik atas Rasio Murni, 1781): pengetahuan butuh pengalaman, tetapi pikiran menyusunnya lewat kategori bawaan. Ia mengaku Hume membangunkannya dari “tidur dogmatis”.","Imperatif kategoris: bertindaklah hanya menurut aturan yang bisa kamu kehendaki menjadi hukum universal."],
+["hegel","G. W. F. Hegel",1770,1831,"Idealisme Jerman",760,170,"Memandang sejarah sebagai perkembangan roh (Geist) menuju kesadaran akan kebebasan, lewat pertentangan yang terus diatasi.","Dialektika. Rumus “tesis–antitesis–sintesis” populer, tetapi Hegel sendiri jarang memakainya; istilah itu lebih lekat pada Fichte."],
+["kierkegaard","Søren Kierkegaard",1813,1855,"Eksistensialisme awal",850,90,"Filsuf Denmark yang menekankan pilihan dan iman individu, dan mengkritik sistem Hegel karena dianggap melupakan manusia yang konkret.","Lompatan iman, dan kecemasan sebagai pengalaman akan kebebasan."],
+["nietzsche","Friedrich Nietzsche",1844,1900,"Kritik nilai",830,370,"Menggugat moralitas tradisional yang menurutnya menolak kehidupan, termasuk moral Kant.","“Tuhan telah mati”: diagnosis atas runtuhnya fondasi nilai lama, bukan sorak kemenangan. Manusia perlu mencipta nilainya sendiri."],
+["sartre","Jean-Paul Sartre",1905,1980,"Eksistensialisme",920,250,"Eksistensialis Prancis yang berpendapat manusia tidak punya kodrat bawaan; ia menjadi apa yang ia pilih.","“Eksistensi mendahului esensi”: kebebasan radikal, tanggung jawab penuh, dan “itikad buruk” saat kita menipu diri bahwa tak punya pilihan."],
+["konfusius","Konfusius",-551,-479,"Etika dan filsafat sosial Tiongkok",90,110,"Pemikir Tiongkok yang menekankan kebajikan, hubungan sosial yang tertata, dan pendidikan. Ajarannya dihimpun murid-muridnya dalam Analek.","Ren (kemanusiaan) dan li (kepatutan), serta versi negatif Aturan Emas: jangan lakukan pada orang lain apa yang tidak ingin kamu alami."],
+["epikuros","Epikuros",-341,-270,"Etika Helenistik",330,110,"Mendirikan sekolah “Taman” di Athena. Baginya kebaikan tertinggi adalah kesenangan, yang ia maknai sebagai bebas dari rasa sakit dan gelisah, bukan pesta tanpa henti.","Ataraksia (ketenangan batin) lewat keinginan sederhana dan persahabatan. Kematian bukan apa-apa bagi kita: selama kita ada, ia tiada."],
+["ibnsina","Ibn Sina",980,1037,"Filsafat Islam",290,480,"Filsuf dan dokter Persia (Avicenna), penulis Kitab al-Syifa dan al-Qanun fi al-Tibb. Ia mengembangkan filsafat Aristotelian dalam tradisi Islam, dan karyanya memengaruhi para skolastik Latin.","Eksperimen pikiran “manusia melayang”: kesadaran akan diri hadir tanpa bergantung pada tubuh. Ia juga membedakan esensi dan eksistensi."],
+["schopenhauer","Arthur Schopenhauer",1788,1860,"Metafisika dan pesimisme",680,400,"Filsuf Jerman yang mengambil kerangka Kant, lalu menyebut dunia sebagai “representasi” sekaligus “kehendak” (Wille) buta yang terus menginginkan, sehingga hidup sarat penderitaan.","Pembebasan sementara lewat seni, terutama musik, dan welas asih. Pemikirannya memengaruhi Nietzsche dan Wittgenstein."],
+["marx","Karl Marx",1818,1883,"Filsafat sosial dan ekonomi",840,210,"Mengambil dialektika Hegel tetapi memindahkannya dari dunia gagasan ke kondisi material: sejarah digerakkan oleh cara produksi dan pertentangan kelas.","Alienasi (keterasingan) buruh. Tesis Feuerbach XI: para filsuf hanya menafsirkan dunia, yang penting adalah mengubahnya."],
+["mill","John Stuart Mill",1806,1873,"Utilitarianisme dan liberalisme",720,550,"Filsuf Inggris yang membela prinsip kegunaan: tindakan benar jika menambah kebahagiaan. Ia membedakan kualitas kesenangan, bukan hanya jumlahnya.","Prinsip bahaya (On Liberty, 1859): kebebasan seseorang hanya boleh dibatasi untuk mencegah bahaya bagi orang lain."],
+["wittgenstein","Ludwig Wittgenstein",1889,1951,"Filsafat bahasa",900,470,"Filsuf kelahiran Austria yang dua kali mengubah arah filsafat bahasa: lewat Tractatus (1921), lalu Investigasi Filosofis (terbit 1953) yang mengoreksi gagasan awalnya.","Makna kata ditentukan oleh pemakaiannya dalam “permainan bahasa”, dan banyak masalah filsafat muncul dari salah paham bahasa."],
+["beauvoir","Simone de Beauvoir",1908,1986,"Eksistensialisme dan feminisme",925,320,"Filsuf dan penulis Prancis, pasangan intelektual Sartre. Dalam Le Deuxième Sexe (1949) ia menganalisis bagaimana perempuan diposisikan sebagai “Yang Lain”.","Orang tidak dilahirkan sebagai perempuan, melainkan menjadi perempuan: gender dibentuk oleh situasi sosial. Ia juga menulis tentang etika ambiguitas."],
+["heraklitus","Heraklitus",-535,-475,"Filsafat pra-Sokrates",90,195,"Filsuf dari Efesus yang dikenal lewat fragmen singkat dan teka-teki. Tahun hidupnya hanya perkiraan.","Segala sesuatu mengalir dan berubah (panta rhei, ungkapan yang lazim dikaitkan dengannya), dengan kesatuan tersembunyi di balik pertentangan."],
+["epiktetos","Epiktetos",50,135,"Stoisisme",330,215,"Filsuf Stoa yang lahir sebagai budak, lalu mengajar di Roma dan Nikopolis. Ajarannya dicatat muridnya, Arrianus.","Bedakan apa yang bisa kita kendalikan (penilaian dan tindakan kita) dari yang tidak (tubuh, harta, reputasi)."],
+["marcus","Marcus Aurelius",121,180,"Stoisisme",400,295,"Kaisar Romawi dan filsuf Stoa. Catatan pribadinya, Meditasi, ditulis untuk dirinya sendiri dan masih banyak dibaca.","Latihan menerima apa yang di luar kendali, melihat segala hal apa adanya, dan bertindak adil sebagai bagian dari masyarakat manusia."],
+["augustinus","Augustinus",354,430,"Filsafat Kristen awal",290,285,"Uskup di Hippo (Afrika Utara) yang memadukan ajaran Kristen dengan filsafat Platonis. Karyanya antara lain Pengakuan-Pengakuan dan Kota Allah.","Refleksi tentang waktu dan batin, serta pergulatan dengan masalah kejahatan dan kehendak bebas."],
+["algazali","Al-Ghazali",1058,1111,"Teologi dan filsafat Islam",390,480,"Teolog dan filsuf Persia. Dalam Tahafut al-Falasifah ia mengkritik para filsuf, termasuk Ibn Sina, atas sejumlah tesis seperti keabadian dunia.","Menolak bahwa sebab-akibat bersifat niscaya; argumennya sering dibandingkan dengan keraguan Hume."],
+["ibnrusyd","Ibn Rusyd",1126,1198,"Filsafat Islam",260,620,"Averroes, filsuf dan hakim dari Cordoba. Ia terkenal sebagai pensyarah Aristoteles dan menjawab Al-Ghazali lewat Tahafut al-Tahafut.","Membela peran akal dan filsafat dalam memahami kebenaran, yang menurutnya selaras dengan agama."],
+["machiavelli","Machiavelli",1469,1527,"Filsafat politik",440,660,"Pemikir politik Florence. Dalam Il Principe (ditulis 1513) ia membahas kekuasaan sebagaimana praktiknya, bukan sebagaimana seharusnya.","Memisahkan analisis politik dari moral tradisional lewat konsep virtù dan fortuna."],
+["hobbes","Thomas Hobbes",1588,1679,"Filsafat politik",520,570,"Filsuf Inggris penulis Leviathan (1651). Menurutnya tanpa negara hidup manusia “sunyi, miskin, kotor, brutal, dan pendek”.","Teori kontrak sosial: orang menyerahkan sebagian kebebasan kepada penguasa demi keamanan."],
+["leibniz","G. W. Leibniz",1646,1716,"Rasionalisme",600,160,"Rasionalis dan matematikawan Jerman yang mengembangkan kalkulus secara independen dari Newton.","Dunia kita adalah “yang terbaik dari semua dunia yang mungkin”; monad sebagai unsur dasar realitas; prinsip alasan cukup."],
+["berkeley","George Berkeley",1685,1753,"Empirisme dan idealisme",540,370,"Uskup dan filsuf Irlandia: empiris yang sekaligus idealis, karena baginya yang ada hanyalah pikiran dan gagasan-gagasannya.","Esse est percipi: ada berarti dipersepsikan, sehingga ia menolak materi di luar persepsi."],
+["rousseau","J.-J. Rousseau",1712,1778,"Filsafat politik",690,90,"Filsuf kelahiran Jenewa, penulis Kontrak Sosial (1762), yang menilai masyarakat bisa merusak kebaikan alami manusia.","Kehendak umum (volonté générale) sebagai dasar legitimasi politik; gagasannya memengaruhi Kant."],
+["bentham","Jeremy Bentham",1748,1832,"Utilitarianisme",630,600,"Pembaru hukum Inggris dan perumus utilitarianisme klasik.","Prinsip kegunaan: tindakan benar jika menghasilkan kebahagiaan terbesar bagi sebanyak mungkin orang, dengan “kalkulus kebahagiaan”."],
+["husserl","Edmund Husserl",1859,1938,"Fenomenologi",1040,150,"Pendiri fenomenologi, yang meneliti struktur pengalaman sebagaimana tampak pada kesadaran.","Intensionalitas: kesadaran selalu tertuju pada sesuatu. Semboyannya: kembali ke hal-hal itu sendiri."],
+["heidegger","Martin Heidegger",1889,1976,"Fenomenologi dan ontologi",1110,250,"Murid Husserl, penulis Being and Time (1927) tentang makna “ada”. Keterlibatannya dengan Partai Nazi pada 1930-an masih diperdebatkan dan banyak dikritik.","Dasein: manusia sebagai ada-di-dunia yang sadar akan kematiannya, serta kritik bahwa filsafat melupakan pertanyaan tentang Ada."],
+["camus","Albert Camus",1913,1960,"Absurdisme",1050,340,"Penulis dan filsuf Prancis-Aljazair. Ia sering dikelompokkan dengan eksistensialis, tetapi menolak label itu.","Absurdisme: dunia tak memberi makna, namun manusia tetap bisa hidup memberontak. Dalam Mitos Sisifus ia menulis agar kita membayangkan Sisifus berbahagia."],
+["russell","Bertrand Russell",1872,1970,"Filsafat analitik dan logika",1070,470,"Filsuf dan ahli logika Inggris, tokoh awal filsafat analitik, dan pembimbing Wittgenstein di Cambridge.","Logika matematika (Principia Mathematica, bersama Whitehead) dan teori deskripsi; ia juga penulis populer dan aktivis."],
+["popper","Karl Popper",1902,1994,"Filsafat ilmu",1010,650,"Filsuf ilmu kelahiran Austria yang mengusulkan falsifikasi sebagai pembeda ilmu dari bukan-ilmu. Ia juga banyak menanggapi masalah induksi Hume.","Teori ilmiah yang baik bisa diuji dan berpotensi salah. Dalam Masyarakat Terbuka dan Musuh-Musuhnya ia mengkritik totalitarianisme."],
+["arendt","Hannah Arendt",1906,1975,"Filsafat politik",1130,380,"Pemikir politik kelahiran Jerman, murid Heidegger dan Jaspers, yang melarikan diri dari Nazi.","Banalitas kejahatan (dari liputannya atas pengadilan Eichmann) dan analisis totalitarianisme."],
+["rawls","John Rawls",1921,2002,"Filsafat politik",800,500,"Filsuf politik Amerika, penulis A Theory of Justice (1971).","Keadilan sebagai kejujuran: aturan masyarakat dipilih di balik “selubung ketidaktahuan”, sebagai alternatif utilitarianisme."]];
+const E=[["sokrates","plato","i"],["plato","aristoteles","i"],["aristoteles","aquinas","i"],["descartes","spinoza","i"],["locke","hume","i"],["hume","kant","i"],["descartes","kant","i"],["kant","hegel","i"],["kierkegaard","sartre","i"],["nietzsche","sartre","i"],["locke","descartes","c"],["kierkegaard","hegel","c"],["nietzsche","kant","c"],["aristoteles","ibnsina","i"],["ibnsina","aquinas","i"],["kant","schopenhauer","i"],["schopenhauer","nietzsche","i"],["schopenhauer","wittgenstein","i"],["hegel","marx","i"],["marx","sartre","i"],["hume","mill","i"],["heraklitus","plato","i"],["epiktetos","marcus","i"],["plato","augustinus","i"],["augustinus","aquinas","i"],["algazali","ibnsina","c"],["aristoteles","ibnrusyd","i"],["ibnrusyd","algazali","c"],["hobbes","locke","i"],["descartes","leibniz","i"],["leibniz","kant","i"],["locke","berkeley","i"],["berkeley","hume","i"],["rousseau","kant","i"],["bentham","mill","i"],["husserl","heidegger","i"],["husserl","sartre","i"],["heidegger","sartre","i"],["heidegger","arendt","i"],["russell","wittgenstein","i"],["rawls","mill","c"]];
+const N=Object.fromEntries(D.map(d=>[d[0],{id:d[0],n:d[1],b:d[2],d:d[3],c:d[4],x:d[5],y:d[6],s:d[7],k:d[8]}]));
+const svg=$("#map"),panel=$("#panel");
+svg.innerHTML=E.map(([a,b,t])=>`<path class="edge e-${t}" ${t=="i"?'pathLength="1"':""} data-a="${a}" data-b="${b}" d="M${N[a].x} ${N[a].y}L${N[b].x} ${N[b].y}"/>`).join("")+
+D.map((d,i)=>`<g class="node" tabindex="0" role="button" aria-label="${d[1]}" data-id="${d[0]}"><circle class="ring" style="--i:${i}" cx="${d[5]}" cy="${d[6]}" r="7"/><circle cx="${d[5]}" cy="${d[6]}" r="7"/><text x="${d[5]}" y="${d[6]+28}" text-anchor="middle">${d[1]}</text></g>`).join("");
+function sel(id){
+ const n=N[id],rel=new Set([id]),L={};
+ E.forEach(([a,b,t])=>{if(a==id||b==id){rel.add(a);rel.add(b);const o=a==id?b:a,lab=a==id?(t=="i"?"Memengaruhi":"Mengkritik"):(t=="i"?"Dipengaruhi oleh":"Dikritik oleh");(L[lab]=L[lab]||[]).push(o)}});
+ svg.classList.add("sel");
+ svg.querySelectorAll(".node").forEach(g=>{g.classList.toggle("rel",rel.has(g.dataset.id));g.classList.toggle("cur",g.dataset.id==id)});
+ svg.querySelectorAll(".edge").forEach(p=>p.classList.toggle("rel",p.dataset.a==id||p.dataset.b==id));
+ let note="";try{note=localStorage.getItem("fs-"+id)||""}catch(e){}
+ panel.innerHTML=`<h3>${n.n}</h3><p class="mut">${yr(n)}, ${n.c}</p><p>${n.s}</p><p><b>Ide kunci.</b> ${n.k}</p>`+
+ Object.entries(L).map(([l,a])=>`<p class="rl">${l}: ${a.map(o=>`<button type="button" data-go="${o}">${N[o].n}</button>`).join("")}</p>`).join("")+
+ `<label for="note">Catatanku</label><textarea id="note" rows="4" placeholder="Tulis pemahaman atau pertanyaanmu"></textarea>`;
+ const t=$("#note");t.value=note;t.oninput=()=>{try{localStorage.setItem("fs-"+id,t.value)}catch(e){}};
+ panel.classList.remove("pop");void panel.offsetWidth;panel.classList.add("pop");
+}
+svg.onclick=e=>{const g=e.target.closest(".node");if(g)sel(g.dataset.id)};
+svg.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){const g=e.target.closest(".node");if(g){e.preventDefault();sel(g.dataset.id)}}};
+panel.onclick=e=>{const b=e.target.closest("[data-go]");if(b)sel(b.dataset.go)};
+new IntersectionObserver((en,io)=>{if(en[0].isIntersecting){svg.classList.add("in");io.disconnect()}},{threshold:.3}).observe(svg);
+const rng=$("#yr");
+function tm(){const v=+rng.value;$("#yl").textContent=v<0?-v+" SM":v+" M";
+ svg.querySelectorAll(".node").forEach(g=>g.classList.toggle("off",N[g.dataset.id].b>v));
+ svg.querySelectorAll(".edge").forEach(p=>p.classList.toggle("off",N[p.dataset.a].b>v||N[p.dataset.b].b>v))}
+rng.oninput=tm;
+$("#play").onclick=()=>{rng.value=-600;tm();const t=setInterval(()=>{rng.value=+rng.value+20;tm();if(+rng.value>=1950)clearInterval(t)},90)};
+
+const DB=[
+["Rasionalisme vs empirisme",[["Rasionalisme","Descartes, Spinoza","Akal adalah sumber utama pengetahuan yang pasti. Kebenaran seperti matematika bisa diketahui tanpa menunggu pengamatan.","Sulit menjelaskan bagaimana akal saja bisa memberi pengetahuan tentang dunia nyata."],["Empirisme","Locke, Hume","Semua pengetahuan berawal dari pengalaman indra. Pikiran saat lahir seperti kertas kosong.","Sulit menjelaskan kepastian matematika dan hukum sebab-akibat; Hume sendiri berakhir pada skeptisisme."]],"Kant mencoba menjembatani keduanya: pengetahuan butuh pengalaman, tetapi pikiranlah yang menyusunnya."],
+["Determinisme vs kebebasan",[["Determinisme","Spinoza","Setiap kejadian, termasuk keputusan kita, mengikuti keniscayaan dari sebab sebelumnya. Rasa bebas muncul karena kita tidak tahu sebab-sebabnya.","Tampaknya merusak tanggung jawab moral: bagaimana orang bisa dipersalahkan atas sesuatu yang tak bisa ia hindari?"],["Kebebasan radikal","Sartre","Manusia tidak punya kodrat yang menentukan pilihannya. Ia bebas dan harus menanggung apa yang ia pilih.","Bagaimana pilihan bisa bebas sekaligus bukan kebetulan? Dan bagaimana dengan batas dari latar belakang dan situasi?"]],"Ada posisi ketiga, kompatibilisme (misalnya Hume): bebas berarti bertindak sesuai keinginan sendiri tanpa paksaan, dan itu bisa sejalan dengan determinisme."],
+["Kewajiban vs kebahagiaan",[["Deontologi","Kant","Tindakan dinilai dari kesesuaiannya dengan kewajiban moral. Manusia harus diperlakukan sebagai tujuan, bukan hanya sebagai alat.","Aturan yang kaku bisa menghasilkan akibat buruk, misalnya ketika kejujuran penuh membahayakan nyawa seseorang."],["Utilitarianisme","Mill","Tindakan benar jika menambah kebahagiaan bagi sebanyak mungkin orang. Mill menambahkan bahwa kesenangan punya kualitas yang berbeda-beda.","Bisa membenarkan pengorbanan hak individu demi keuntungan mayoritas, dan kebahagiaan sulit diukur serta dibandingkan."]],"Etika kebajikan Aristoteles menawarkan jalan ketiga: yang dinilai adalah watak orangnya, bukan hanya aturan atau hasil."]];
+function showDB(i){
+ $("#dt").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i==j));
+ const [,c,note]=DB[i];
+ $("#db").innerHTML=`<div class="cols">`+c.map(s=>`<div class="col"><h3>${s[0]}</h3><p class="mut">${s[1]}</p><p>${s[2]}</p><details><summary>Kritik terhadap posisi ini</summary><p>${s[3]}</p></details></div>`).join("")+`</div><p class="lead">${note}</p>`;
+}
+$("#dt").innerHTML=DB.map((d,i)=>`<button type="button" aria-pressed="false">${d[0]}</button>`).join("");
+$("#dt").onclick=e=>{const b=e.target.closest("button");if(b)showDB([...$("#dt").children].indexOf(b))};
+showDB(0);
+
+const X=[
+["Dilema kereta (Trolley)","Sebuah kereta melaju ke arah lima orang di rel. Kamu bisa menarik tuas agar kereta berbelok ke jalur yang berisi satu orang. Apa yang kamu lakukan? (Versi asli oleh Philippa Foot, 1967.)",[["Tarik tuas","Kamu condong ke konsekuensialisme: tindakan terbaik adalah yang menyelamatkan paling banyak nyawa. Kritiknya: apakah boleh menjadikan satu orang sebagai alat?"],["Jangan tarik","Kamu condong ke deontologi (mirip Kant): ada tindakan yang salah pada dirinya, dan membunuh berbeda dari membiarkan. Kritiknya: apakah membiarkan lima orang mati bisa dibenarkan?"]]],
+["Kapal Theseus","Setiap papan kapal diganti satu per satu sampai tak ada papan asli yang tersisa. Apakah itu masih kapal yang sama?",[["Ya, sama","Identitas ditentukan oleh kesinambungan bentuk dan fungsi. Masalahnya: bagaimana jika papan-papan lama dirakit lagi menjadi kapal lain, seperti versi yang diajukan Hobbes? Mana yang asli?"],["Bukan, beda","Identitas bergantung pada materi asli. Masalahnya: tubuh kita juga terus mengganti sebagian besar selnya. Apakah kamu bukan orang yang sama dengan dirimu dulu?"]]],
+["Mesin pengalaman","Ada mesin yang bisa memberimu kehidupan penuh kebahagiaan, dan semuanya terasa sungguh nyata, padahal itu simulasi. Maukah kamu masuk seumur hidup? (Robert Nozick, 1974.)",[["Masuk","Kamu menilai pengalaman yang menyenangkan sebagai inti kebaikan, mirip hedonisme. Nozick menolak ini: kita ingin sungguh melakukan dan menjadi sesuatu, bukan hanya merasakannya."],["Tidak masuk","Kamu menilai kenyataan dan tindakan nyata lebih penting daripada sekadar perasaan, persis argumen Nozick. Kritiknya: mungkin kita hanya cenderung mempertahankan keadaan yang sudah kita kenal."]]]];
+$("#xs").innerHTML=X.map((x,i)=>`<div class="x"><h3>${x[0]}</h3><p>${x[1]}</p><div class="opts">${x[2].map((o,j)=>`<button type="button" data-x="${i}-${j}">${o[0]}</button>`).join("")}</div><p class="res mut">Pilih salah satu untuk melihat tafsirnya.</p></div>`).join("");
+$("#xs").onclick=e=>{const b=e.target.closest("[data-x]");if(!b)return;const [i,j]=b.dataset.x.split("-"),r=b.closest(".x").querySelector(".res");r.classList.remove("res");void r.offsetWidth;r.classList.add("res");r.textContent=X[i][2][j][1]};
+
+const G=[["Epistemologi","Cabang filsafat tentang pengetahuan: apa yang bisa kita ketahui dan bagaimana kita tahu."],["Ontologi","Kajian tentang apa yang ada dan hakikat keberadaan."],["Metafisika","Kajian tentang realitas paling mendasar, misalnya jiwa, waktu, sebab, dan kebebasan."],["Etika","Kajian tentang baik dan buruk, serta bagaimana sebaiknya kita bertindak."],["A priori","Pengetahuan yang tidak bergantung pada pengalaman, misalnya 2 + 2 = 4."],["A posteriori","Pengetahuan yang bergantung pada pengalaman, misalnya air mendidih pada 100 °C di permukaan laut."],["Deontologi","Etika yang menilai tindakan dari kewajiban atau aturannya, bukan dari hasilnya (contoh: Kant)."],["Konsekuensialisme","Etika yang menilai tindakan dari akibatnya (contoh: utilitarianisme)."],["Dialektika","Gerak pemikiran lewat pertentangan gagasan. Maknanya berbeda pada Sokrates, Hegel, dan Marx."],["Eksistensialisme","Aliran yang berangkat dari pengalaman dan pilihan manusia yang konkret."],["Imperatif kategoris","Prinsip moral Kant: bertindaklah hanya menurut aturan yang bisa kamu kehendaki menjadi hukum universal."],["Eudaimonia","Istilah Yunani untuk kebahagiaan atau hidup yang berkembang baik; tujuan hidup menurut Aristoteles."],["Skeptisisme","Sikap meragukan klaim pengetahuan, dari yang ringan sampai yang radikal."],["Nihilisme","Pandangan bahwa nilai atau makna hidup tidak punya dasar objektif. Nietzsche membahasnya sebagai bahaya yang harus dihadapi."],["Alienasi","Dalam Marx: keterasingan buruh dari hasil kerjanya, proses kerjanya, sesamanya, dan dirinya sendiri."],["Permainan bahasa","Dalam Wittgenstein akhir: makna kata ditentukan oleh cara kata itu dipakai dalam kegiatan bersama."],["Ataraksia","Ketenangan batin tanpa gangguan; tujuan hidup dalam ajaran Epikuros."],["Stoisisme","Aliran Yunani-Romawi yang mengajarkan ketenangan lewat menerima apa yang di luar kendali dan melatih nalar."],["Kontrak sosial","Gagasan bahwa kewenangan negara berasal dari kesepakatan warganya (Hobbes, Locke, Rousseau)."],["Fenomenologi","Kajian tentang struktur pengalaman sebagaimana tampak pada kesadaran (Husserl, Heidegger)."],["Falsifikasi","Gagasan Popper: teori ilmiah harus bisa diuji dan, dalam prinsipnya, bisa terbukti salah."],["Absurdisme","Pandangan Camus: ada jurang antara kerinduan manusia akan makna dan dunia yang diam."]];
+function gl(q=""){const r=G.filter(g=>g[0].toLowerCase().includes(q.toLowerCase()));$("#gl").innerHTML=r.length?r.map(g=>`<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join(""):`<dd>Istilah itu belum ada di daftar. Coba kata lain.</dd>`}
+$("#gs").oninput=e=>gl(e.target.value);gl();
+
+const Q=[["Siapa penulis Kritik atas Rasio Murni?",["Hume","Kant","Hegel"],1,"Kant menerbitkannya pada 1781 untuk menjembatani rasionalisme dan empirisme."],["“Cogito, ergo sum” berasal dari…",["Descartes","Locke","Spinoza"],0,"Descartes memakainya sebagai dasar pengetahuan yang tak bisa diragukan."],["Istilah tabula rasa paling lekat dengan…",["Plato","Locke","Nietzsche"],1,"Locke menolak ide bawaan: pikiran saat lahir seperti kertas kosong."],["Siapa yang mengatakan “eksistensi mendahului esensi”?",["Sartre","Aristoteles","Aquinas"],0,"Itu rumus pokok eksistensialisme Sartre."],["Siapa yang mengkritik teori Idea gurunya, Plato?",["Sokrates","Aristoteles","Descartes"],1,"Aristoteles menilai bentuk ada di dalam benda, bukan di dunia terpisah."],["Schopenhauer menyebut inti dunia sebagai…",["Roh Mutlak","Kehendak (Wille) yang buta","Ide bawaan"],1,"Kehendak yang terus menginginkan, menurutnya, membuat hidup penuh penderitaan."],["Istilah “permainan bahasa” berasal dari…",["Wittgenstein","Marx","Mill"],0,"Istilah itu dipakai Wittgenstein dalam Investigasi Filosofis."],["Prinsip bahaya (harm principle) dirumuskan oleh…",["Kant","Mill","Epikuros"],1,"Mill menulisnya dalam On Liberty (1859)."],["Siapa yang menjadikan ataraksia, ketenangan batin, sebagai tujuan hidup?",["Epikuros","Hegel","Marx"],0,"Epikuros menempuhnya lewat keinginan sederhana dan persahabatan."],["Leviathan (1651) ditulis oleh…",["Hobbes","Locke","Bentham"],0,"Hobbes membela kontrak sosial demi keamanan."],["“Selubung ketidaktahuan” adalah gagasan…",["Rawls","Popper","Arendt"],0,"Rawls memakainya dalam A Theory of Justice (1971)."],["“Esse est percipi” (ada berarti dipersepsikan) berasal dari…",["Berkeley","Leibniz","Husserl"],0,"Berkeley menolak keberadaan materi di luar persepsi."],["Catatan pribadi berjudul Meditasi ditulis oleh…",["Epiktetos","Marcus Aurelius","Augustinus"],1,"Marcus Aurelius menulisnya untuk dirinya sendiri; Epiktetos termasuk pengaruhnya."]];
+let qi=0,qs=0;
+function qr(){const el=$("#q");
+ if(qi>=Q.length){el.innerHTML=`<h3>Skormu ${qs} dari ${Q.length}.</h3><button type="button" id="qa">Ulangi kuis</button>`;$("#qa").onclick=()=>{qi=0;qs=0;qr()};return}
+ const q=Q[qi];
+ el.innerHTML=`<p class="mut">Pertanyaan ${qi+1} dari ${Q.length}</p><h3>${q[0]}</h3>`+q[1].map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join("")+`<p class="res" id="qe"></p>`;
+ el.onclick=e=>{const b=e.target.closest("[data-o]");if(!b||el.dataset.done==qi)return;el.dataset.done=qi;const j=+b.dataset.o;
+  if(j==q[2])qs++;
+  el.querySelectorAll("[data-o]").forEach(x=>{x.disabled=true;if(+x.dataset.o==q[2])x.classList.add("ok");else if(x==b)x.classList.add("no")});
+  $("#qe").innerHTML=`${q[3]} <button type="button" id="qn">${qi+1<Q.length?"Pertanyaan berikutnya":"Lihat skor"}</button>`;
+  $("#qn").onclick=()=>{qi++;qr()}};
+}
+qr();
+const QT=[["Beranilah berpikir sendiri.","Kant"],["Hidup yang tidak diuji tidak layak dijalani.","Sokrates"],["Aku berpikir, maka aku ada.","Descartes"],["Batas bahasaku adalah batas duniaku.","Wittgenstein"],["Manusia dihukum untuk bebas.","Sartre"],["Orang tidak dilahirkan sebagai perempuan, melainkan menjadi perempuan.","Beauvoir"],["Tuhan telah mati.","Nietzsche"],["Kematian bukan apa-apa bagi kita.","Epikuros"]];
+const tk=QT.map(q=>`“${q[0]}” ${q[1]}`).join("   /   ")+"   /   ";$("#tk").textContent=tk+tk;
+$("#rnd").onclick=()=>{const id=D[Math.floor(Math.random()*D.length)][0];if(+rng.value<N[id].b){rng.value=1950;tm()}sel(id);panel.scrollIntoView({behavior:"smooth",block:"nearest"})};
+const rv=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");rv.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll("section h2,.lead,.x,.time,#gs,#gl,.q").forEach(el=>{el.classList.add("rv");rv.observe(el)});
+(()=>{const c=$("#bg"),x=c.getContext("2d"),hero=c.parentElement,m={x:-999,y:-999},rm=matchMedia("(prefers-reduced-motion:reduce)");let w,h,P=[],on=true;
+function rs(){const r=hero.getBoundingClientRect(),d=devicePixelRatio||1;w=r.width;h=r.height;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);P=Array.from({length:Math.min(110,Math.round(w*h/14000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1+Math.random()*1.8}))}
+rs();addEventListener("resize",rs);
+hero.onpointermove=e=>{const r=c.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};
+hero.onpointerleave=()=>{m.x=m.y=-999};
+new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(hero);
+function ln(a,b,al){x.globalAlpha=al;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+function f(){requestAnimationFrame(f);if(!on)return;
+ const k=getComputedStyle(document.documentElement).getPropertyValue("--fg").trim()||"#000";
+ x.clearRect(0,0,w,h);x.fillStyle=k;x.strokeStyle=k;
+ for(const p of P){if(!rm.matches){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+  x.globalAlpha=.65;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+ for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const d=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(d<120)ln(P[i],P[j],(1-d/120)*.35)}
+ for(const p of P){const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<170)ln(p,m,(1-d/170)*.85)}}
+f()})();
+const BC=["#5a3a22","#7b5233","#3e2716","#8a6a45","#4d3320","#6b4429","#835a2b"];
+$("#sh").innerHTML=[...D].sort((a,b)=>a[2]-b[2]).map((d,i)=>`<button type="button" class="sp" data-id="${d[0]}" aria-label="Buka ${d[1]}" style="background:${BC[(i*3)%7]};height:${118+(i*37)%34}px">${d[1].length>9?d[1].split(" ").pop():d[1]}</button>`).join("");
+$("#sh").onclick=e=>{const b=e.target.closest(".sp");if(!b)return;const id=b.dataset.id;if(+rng.value<N[id].b){rng.value=1950;tm()}sel(id);$("#peta").scrollIntoView({behavior:"smooth"})};
+</script>
+</body></html>
